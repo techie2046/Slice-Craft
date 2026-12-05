@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #f6f1e7;
+  --paper-deep: #ede5d4;
+  --grid-dot: #dfd6c5;
+  --ink: #1e1b18;
+  --ink-muted: #5a5249;
+  --sage: #2e6f65;
+  --ochre: #d89a46;
+  --terracotta: #c95d42;
+  --vermilion: #e04f33;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.font-mono-draft {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archival drafting paper with subtle dot grid */
+.drafting-paper {
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--grid-dot) 1.35px, transparent 1.35px);
+  background-size: 18px 18px;
+}
+
+/* Crisp Risograph card / button hard offset shadow */
+.riso-card {
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.riso-btn {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition:
+    transform 80ms ease,
+    box-shadow 80ms ease,
+    background-color 120ms ease;
+  cursor: pointer;
+}
+
+.riso-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.riso-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.riso-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Tactile spring piece separation */
+@keyframes piece-spring-out {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  100% {
+    transform: translate(var(--split-x, 0px), var(--split-y, 0px));
+  }
+}
+
+.piece-spring {
+  animation: piece-spring-out 520ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  will-change: transform;
+}
+
+/* Animated onboarding hint line */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.hint-dash {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@keyframes stamp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-2deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.stamp-pop {
+  animation: stamp-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.toast-in {
+  animation: toast-in 180ms ease-out forwards;
+}
+
+@keyframes board-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.board-nudge {
+  animation: board-nudge 200ms ease-out;
+}
+
+@keyframes spark-burst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+.spark-burst {
+  animation: spark-burst 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Custom range slider for UGC editor */
+input[type='range'].riso-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--grid-dot);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type='range'].riso-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  border: 2px solid var(--ink);
+  cursor: pointer;
+}
