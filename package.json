@@ -14,7 +14,7 @@
     "prettier": "prettier --write .",
     "test:types": "tsc --build",
     "type-check": "tsc --build",
-    "test:unit": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test \"src/**/*.test.ts\""
+    "test:unit": "npm run test:types && node --test dist/types"
   },
   "engines": {
     "node": ">=24.0.0"
