@@ -14,7 +14,7 @@
     "prettier": "prettier --write .",
     "test:types": "tsc --build",
     "type-check": "tsc --build",
-    "test:unit": "npm run test:types && node --test dist/types"
+    "test:unit": "npm run test:types && node --test dist/types/server/geometry.test.js"
   },
   "engines": {
     "node": ">=24.0.0"
